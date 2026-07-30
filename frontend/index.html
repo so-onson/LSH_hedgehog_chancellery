@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Еж и записки</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="stage" aria-label="Лесная канцелярия">
+      <div class="topbar">
+        <button class="icon-button" id="addStoryButton" type="button" aria-label="Добавить историю" title="Добавить историю">+</button>
+        <button class="text-button" id="allStoriesButton" type="button">Все истории</button>
+      </div>
+
+      <section class="room" aria-label="Комната">
+        <button class="hedgehog smart-target" id="hedgehog" type="button" aria-label="Еж">
+          <img class="hedgehog__image hedgehog__image--idle" src="./assets/hed1.svg" alt="" />
+          <img class="hedgehog__image hedgehog__image--active" src="./assets/hed2.svg" alt="" />
+        </button>
+
+        <div class="drawers" aria-label="Ящики">
+          <button class="drawer" data-drawer="0" type="button" aria-pressed="false">
+            <img class="drawer__image drawer__image--closed" src="./assets/box_cl.svg" alt="" />
+            <img class="drawer__image drawer__image--open" src="./assets/box_op.svg" alt="" />
+          </button>
+          <button class="drawer" data-drawer="1" type="button" aria-pressed="false">
+            <img class="drawer__image drawer__image--closed" src="./assets/box_cl.svg" alt="" />
+            <img class="drawer__image drawer__image--open" src="./assets/box_op.svg" alt="" />
+          </button>
+          <button class="drawer" data-drawer="2" type="button" aria-pressed="false">
+            <img class="drawer__image drawer__image--closed" src="./assets/box_cl.svg" alt="" />
+            <img class="drawer__image drawer__image--open" src="./assets/box_op.svg" alt="" />
+          </button>
+        </div>
+
+        <div class="paper-layer" id="paperLayer" aria-live="polite"></div>
+
+        <button class="floor-paper paper-a" type="button" data-paper-action="random" aria-label="Прочитать случайную историю">
+          <img src="./assets/paper1.svg" alt="" />
+        </button>
+        <button class="floor-paper paper-b" type="button" data-paper-action="random" aria-label="Прочитать случайную историю">
+          <img src="./assets/paper2.svg" alt="" />
+        </button>
+        <button class="floor-paper paper-c add-paper" type="button" data-paper-action="add" aria-label="Добавить историю">
+          <img src="./assets/p3.svg" alt="" />
+        </button>
+        <button class="floor-paper paper-d all-paper" type="button" data-paper-action="all" aria-label="Прочитать все истории">
+          <img src="./assets/p4.svg" alt="" />
+        </button>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">×</button>
+        <div id="modalContent"></div>
+      </section>
+    </div>
+
+    <template id="storyTemplate">
+      <article class="story-view">
+        <p class="story-author"></p>
+        
+        <p class="story-text"></p>
+      </article>
+    </template>
+
+    <template id="addTemplate">
+      <form class="story-form" id="storyForm">
+        <h1 id="modalTitle">Новая мысль</h1>
+        <label>
+          <span>Имя</span>
+          <input name="author" maxlength="60" autocomplete="name" />
+        </label>
+        <label>
+          <span>Хочу добавить свою мысль или анекдот...</span>
+          <textarea name="text" rows="8" required></textarea>
+        </label>
+        <button class="primary-button" type="submit">Отправить в канцелярию</button>
+      </form>
+    </template>
+
+    <template id="allTemplate">
+      <section class="all-stories">
+        <h1 id="modalTitle">Все мысли и истории</h1>
+        <div class="story-list"></div>
+      </section>
+    </template>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

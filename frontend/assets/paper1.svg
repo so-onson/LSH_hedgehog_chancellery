@@ -1,0 +1,22 @@
+<svg width="123" height="132" viewBox="0 0 123 132" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g filter="url(#filter0_d_24_222)">
+<path d="M17.6634 52.2052L48.7571 12.9531L75.5883 49.4438L104.369 74.5656L62.255 109.207L17.6634 52.2052Z" fill="#F9F9F9"/>
+<path d="M17.6634 52.2052L48.7571 12.9531L75.5883 49.4438L104.369 74.5656L62.255 109.207L17.6634 52.2052Z" fill="url(#pattern0_24_222)" fill-opacity="0.5"/>
+</g>
+<defs>
+<filter id="filter0_d_24_222" x="5.34058e-05" y="-5.72205e-06" width="122.032" height="131.581" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4.71021"/>
+<feGaussianBlur stdDeviation="8.83164"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.574909 0 0 0 0 0.574909 0 0 0 0 0.575871 0 0 0 0.59 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_24_222"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_24_222" result="shape"/>
+</filter>
+<pattern id="pattern0_24_222" patternContentUnits="objectBoundingBox" width="0.0678834" height="0.0467465">
+<use xlink:href="#image0_24_222" transform="scale(0.00565695 0.00389554)"/>
+</pattern>
+<image id="image0_24_222" width="12" height="12" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAADtJREFUeAHt0bERACAIA0BcOCuII6mDZCRUJoDOAu7oPmnSJHDY7GKi90cIY9EwqYU/wR5IYF88g1/5AVyUWynxbcVcAAAAAElFTkSuQmCC"/>
+</defs>
+</svg>

@@ -1,0 +1,22 @@
+<svg width="106" height="111" viewBox="0 0 106 111" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g filter="url(#filter0_d_18_135)">
+<path d="M90.0895 55.6385L66.93 91.3038L41.3359 62.5911L15.0001 43.6458L47.8443 11L90.0895 55.6385Z" fill="#F9F9F9"/>
+<path d="M90.0895 55.6385L66.93 91.3038L41.3359 62.5911L15.0001 43.6458L47.8443 11L90.0895 55.6385Z" fill="url(#pattern0_18_135)" fill-opacity="0.5"/>
+</g>
+<defs>
+<filter id="filter0_d_18_135" x="0" y="0" width="105.09" height="110.304" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="7.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.574909 0 0 0 0 0.574909 0 0 0 0 0.575871 0 0 0 0.59 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_18_135"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_18_135" result="shape"/>
+</filter>
+<pattern id="pattern0_18_135" patternContentUnits="objectBoundingBox" width="0.0678834" height="0.0467465">
+<use xlink:href="#image0_18_135" transform="scale(0.00565695 0.00389554)"/>
+</pattern>
+<image id="image0_18_135" width="12" height="12" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAAADtJREFUeAHt0bERACAIA0BcOCuII6mDZCRUJoDOAu7oPmnSJHDY7GKi90cIY9EwqYU/wR5IYF88g1/5AVyUWynxbcVcAAAAAElFTkSuQmCC"/>
+</defs>
+</svg>

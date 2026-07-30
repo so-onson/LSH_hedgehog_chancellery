@@ -1,0 +1,391 @@
+:root {
+  --ink: #002B1D;
+  --paper: #F9F9F9;
+  --paper-shadow: #F9F9F9;
+  --wood: #9f6c3f;
+  --wood-dark: #604028;
+  --wall: #b8d3cb;
+  --floor: #7f6f58;
+  --coral: #c94f45;
+  --blue: #315f72;
+  --gold: #F9F9F9;
+  --green: #526f4d;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+@font-face {
+  font-family: 'SansBullshitSansCYR-Regular'; /* Название шрифта /Users/son-son/Library/Fonts/SansBullshitSansCYR-Regular.ttf*/
+  src: url('Fonts/SansBullshitSansCYR-Regular.ttf') format('truetype'); /* Путь к файлу и указание формата */
+  font-weight: normal;
+  font-style: normal;
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: #1e2624;
+  overflow: hidden;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.stage {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.topbar {
+  position: fixed;
+  z-index: 20;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.icon-button,
+.text-button,
+.primary-button {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.22);
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.text-button,
+.primary-button {
+  min-height: 42px;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: 700;
+}
+
+.room {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100vw, calc(100vh * 1280 / 832));
+  aspect-ratio: 1280 / 832;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  background: url("../assets/room.png") center / contain no-repeat;
+}
+
+.hedgehog {
+  position: absolute;
+  /* Координаты ежа на фоне: меняй left/top/width, если hed1/hed2 нужно сдвинуть под Figma. */
+  left: 34.4%;
+  top: 39.2%;
+  width: 18.1%;
+  aspect-ratio: 231 / 330;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  transform-origin: 50% 78%;
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.18));
+}
+
+.hedgehog__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 520ms cubic-bezier(0.2, 0.9, 0.18, 1), transform 520ms cubic-bezier(0.2, 0.9, 0.18, 1);
+}
+
+.hedgehog__image--active {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+.hedgehog.is-smart-active .hedgehog__image--idle {
+  opacity: 0;
+  transform: scale(1.02);
+}
+
+.hedgehog.is-smart-active .hedgehog__image--active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.drawers {
+  position: absolute;
+  /* Координаты блока ящиков: меняй left/top/width/gap, если ящики не попали на места из макета. */
+  left: 62.7%;
+  top: 40.8%;
+  width: 19%;
+  display: grid;
+  gap: 2.1%;
+}
+
+.drawer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 243 / 91;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.drawer__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 180ms ease, transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.drawer__image--open {
+  opacity: 0;
+  transform: translateX(-4%) scale(1.04);
+}
+
+.drawer[aria-pressed="true"] .drawer__image--closed {
+  opacity: 0;
+}
+.drawer__image--closed {
+width: 90%;
+transform: translateX(24px);
+}
+
+.drawer[aria-pressed="true"] .drawer__image--open {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.paper-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.floor-paper {
+  position: absolute;
+  width: 8.2%;
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.16));
+}
+
+.floor-paper img,
+.flying-paper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.paper-a {
+  /* Координаты листов на полу: меняй left/top/width для точной посадки на фон. */
+  left: 31.5%;
+  top: 78.6%;
+  transform: rotate(-12deg);
+}
+
+.paper-b {
+  left: 50.2%;
+  top: 70.2%;
+  transform: rotate(18deg);
+}
+
+.paper-c {
+  left: 21.6%;
+  top: 68.8%;
+  transform: rotate(8deg);
+}
+
+.paper-d {
+  left: 62.2%;
+  top: 82.4%;
+  transform: rotate(-22deg);
+}
+
+.flying-paper {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--paper-size);
+  aspect-ratio: 1;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) rotate(var(--r));
+  filter: drop-shadow(0 7px 5px rgba(0, 0, 0, 0.16));
+  animation: paperPulse 1400ms ease-in-out infinite alternate;
+}
+
+@keyframes paperPulse {
+  to {
+    filter: brightness(1.08) drop-shadow(0 7px 5px rgba(0, 0, 0, 0.16));
+  }
+}
+
+.add-paper::after,
+.all-paper::after {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: clamp(16px, 2.8vw, 30px);
+  color: var(--ink);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.add-paper::after {
+  content: "+";
+}
+
+.all-paper::after {
+  content: "≡";
+}
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(21, 24, 25, 0.52);
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal {
+  position: relative;
+  width: min(680px, 92vw);
+  max-height: min(760px, 88vh);
+  overflow: auto;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: 14px 16px 0 rgba(0, 0, 0, 0.28);
+  padding: clamp(22px, 4vw, 38px);
+}
+
+.modal-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: #F9F9F9;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.story-view h1,
+.story-form h1,
+.all-stories h1 {
+  margin: 0 42px 16px 0;
+  font-size: clamp(30px, 6vw, 52px);
+  line-height: 1;
+}
+
+.story-author {
+  margin: 0 0 8px;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.story-text {
+  white-space: pre-wrap;
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+.story-form {
+  display: grid;
+  gap: 14px;
+}
+
+.story-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.story-form input,
+.story-form textarea {
+  width: 100%;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #F9F9F9;
+  padding: 10px 12px;
+}
+
+.story-list {
+  display: grid;
+  gap: 10px;
+}
+
+.story-row {
+  width: 100%;
+  min-height: 74px;
+  border: 2px solid rgba(35, 31, 32, 0.7);
+  border-radius: 6px;
+  background: #F9F9F9;
+  text-align: left;
+  padding: 10px 12px;
+}
+
+.story-row strong,
+.story-row span {
+  display: block;
+}
+
+.story-row span {
+  margin-top: 4px;
+  color: var(--blue);
+}
+
+.status {
+  color: var(--coral);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    left: 14px;
+    right: 14px;
+    justify-content: flex-end;
+  }
+
+  .room {
+    width: 100vw;
+  }
+}
